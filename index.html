@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Joseph Olusegun — Project Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a08;
+      --surface: #111110;
+      --card: #181816;
+      --border: #2a2a26;
+      --accent: #c8a96e;
+      --accent2: #7eb8a4;
+      --accent3: #e07b5a;
+      --text: #e8e4dc;
+      --muted: #8a8678;
+      --heading-font: 'Playfair Display', Georgia, serif;
+      --body-font: 'DM Sans', sans-serif;
+      --mono-font: 'DM Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body-font);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 3rem;
+      background: rgba(10,10,8,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--heading-font);
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-family: var(--mono-font);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 80% 50%, rgba(200,169,110,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(126,184,164,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200,169,110,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,169,110,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      font-family: var(--mono-font);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--heading-font);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 38ch;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      font-family: var(--mono-font);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 360px;
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 2rem;
+      width: 4rem;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .stat {
+      padding: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+    }
+
+    .stat-number {
+      font-family: var(--heading-font);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: var(--mono-font);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-email {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .dot {
+      width: 8px; height: 8px;
+      background: var(--accent2);
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-email a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-family: var(--mono-font);
+      transition: color 0.3s;
+    }
+
+    .hero-email a:hover { color: var(--accent); }
+
+    /* ── SECTIONS COMMON ── */
+    section {
+      padding: 6rem 3rem;
+    }
+
+    .section-label {
+      font-family: var(--mono-font);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h2 {
+      font-family: var(--heading-font);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 3.5rem;
+    }
+
+    h2 em { font-style: italic; color: var(--accent); }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .about-text p:first-child {
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .skills-section h3 {
+      font-family: var(--heading-font);
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-tag {
+      font-family: var(--mono-font);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--muted);
+      transition: all 0.3s;
+      background: var(--card);
+    }
+
+    .skill-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(200,169,110,0.05);
+    }
+
+    .tools-section {
+      margin-top: 2rem;
+    }
+
+    .tools-section h3 {
+      font-family: var(--heading-font);
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: var(--muted);
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--bg); }
+
+    .timeline {
+      position: relative;
+      max-width: 900px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+
+    .timeline-item {
+      padding-left: 3rem;
+      padding-bottom: 4rem;
+      position: relative;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-dot {
+      position: absolute;
+      left: -6px;
+      top: 0.4rem;
+      width: 13px; height: 13px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+    }
+
+    .timeline-dot.current {
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(200,169,110,0.4);
+    }
+
+    .timeline-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .timeline-period {
+      font-family: var(--mono-font);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .timeline-current-badge {
+      font-family: var(--mono-font);
+      font-size: 0.65rem;
+      padding: 0.2rem 0.6rem;
+      background: rgba(200,169,110,0.12);
+      border: 1px solid rgba(200,169,110,0.3);
+      border-radius: 2px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .timeline-title {
+      font-family: var(--heading-font);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+    }
+
+    .timeline-company {
+      font-size: 0.85rem;
+      color: var(--accent2);
+      margin-bottom: 1.25rem;
+      font-style: italic;
+    }
+
+    .timeline-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .timeline-list li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-left: 1.25rem;
+      position: relative;
+      line-height: 1.65;
+    }
+
+    .timeline-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.75rem;
+    }
+
+    /* ── CERTIFICATIONS ── */
+    #certifications {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .cert-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .cert-card:hover {
+      border-color: rgba(200,169,110,0.3);
+      transform: translateY(-2px);
+    }
+
+    .cert-card:hover::before { transform: scaleX(1); }
+
+    .cert-icon {
+      width: 2.5rem; height: 2.5rem;
+      background: rgba(200,169,110,0.1);
+      border: 1px solid rgba(200,169,110,0.2);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.1rem;
+    }
+
+    .cert-name {
+      font-family: var(--heading-font);
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .cert-issuer {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: var(--mono-font);
+    }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--bg); }
+
+    .education-block {
+      max-width: 700px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .education-block::after {
+      content: 'BSc';
+      position: absolute;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--heading-font);
+      font-size: 8rem;
+      font-weight: 900;
+      color: rgba(200,169,110,0.04);
+      letter-spacing: -0.05em;
+      pointer-events: none;
+    }
+
+    .edu-degree {
+      font-family: var(--heading-font);
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-school {
+      color: var(--accent2);
+      font-style: italic;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .edu-detail {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-family: var(--mono-font);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 6rem 3rem 4rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-family: var(--mono-font);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      padding: 0.9rem 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .contact-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: rgba(200,169,110,0.05);
+    }
+
+    .contact-link svg {
+      width: 16px; height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono-font);
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── HERO ANIMATION ── */
+    .hero-left > * {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .hero-left .hero-tag { animation-delay: 0.1s; }
+    .hero-left h1 { animation-delay: 0.25s; }
+    .hero-left .hero-sub { animation-delay: 0.4s; }
+    .hero-left .hero-cta { animation-delay: 0.55s; }
+
+    .hero-right {
+      opacity: 0;
+      animation: fadeIn 0.9s ease 0.6s forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+
+      #hero {
+        grid-template-columns: 1fr;
+        padding: 6rem 1.5rem 3rem;
+        gap: 3rem;
+      }
+
+      .hero-sub { max-width: 100%; }
+
+      section { padding: 4rem 1.5rem; }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 0.75rem;
+        text-align: center;
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      h1 { font-size: 2.5rem; }
+      .stat-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">Joseph Olusegun</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Credentials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag">Project Manager · Digital Strategist</div>
+    <h1>Delivering<br/><em>Projects</em><br/>That Matter</h1>
+    <p class="hero-sub">
+      5+ years leading end-to-end digital and software projects across international, remote, and hybrid environments — on time, within budget, without compromise.
+    </p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-number">5+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Sectors Served</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">5+</div>
+          <div class="stat-label">Concurrent Projects</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">12</div>
+          <div class="stat-label">Pages Launched</div>
+        </div>
+      </div>
+      <div class="hero-email">
+        <div class="dot"></div>
+        <a href="mailto:josepholusegun3@gmail.com">josepholusegun3@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2>Strategist. <em>Executor.</em> Leader.</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I'm a results-driven Project Manager with a track record of turning complex digital initiatives into clean, delivered outcomes. I thrive in environments where clarity is needed and stakes are high.
+      </p>
+      <p>
+        My career spans technology, government, and nonprofit sectors — managing cross-functional teams across international time zones, aligning stakeholder expectations, and keeping delivery on track from kickoff to closure.
+      </p>
+      <p>
+        Whether it's a software rollout, a full website redesign, or a digital communications overhaul, I bring structure, accountability, and momentum to every engagement.
+      </p>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="skills-section">
+        <h3>Core Competencies</h3>
+        <div class="skills-list">
+          <span class="skill-tag">Project Lifecycle Management</span>
+          <span class="skill-tag">Agile &amp; Scrum</span>
+          <span class="skill-tag">Remote Team Leadership</span>
+          <span class="skill-tag">Stakeholder Management</span>
+          <span class="skill-tag">Risk Identification &amp; Mitigation</span>
+          <span class="skill-tag">Milestone Tracking</span>
+          <span class="skill-tag">Budget &amp; Resource Allocation</span>
+          <span class="skill-tag">Process Improvement</span>
+          <span class="skill-tag">Client Communication</span>
+          <span class="skill-tag">Technical Documentation</span>
+        </div>
+      </div>
+      <div class="tools-section">
+        <h3>Tools &amp; Platforms</h3>
+        <div class="skills-list">
+          <span class="skill-tag">ClickUp</span>
+          <span class="skill-tag">MS Teams</span>
+          <span class="skill-tag">Postman</span>
+          <span class="skill-tag">MailChimp</span>
+          <span class="skill-tag">Google Analytics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2>Where I've <em>Built</em> Things</h2>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot current"></div>
+      <div class="timeline-meta">
+        <span class="timeline-period">May 2026 – Present</span>
+        <span class="timeline-current-badge">Current</span>
+      </div>
+      <div class="timeline-title">Software Project Manager</div>
+      <div class="timeline-company">eHealth4Everyone</div>
+      <ul class="timeline-list">
+        <li>Managed end-to-end software project delivery, ensuring timely completion of milestones and deliverables within defined scopes across a hybrid environment.</li>
+        <li>Tracked and reported project progress daily and weekly via ClickUp and internal tools, maintaining full stakeholder visibility.</li>
+        <li>Led daily performance reviews and weekly team meetings via MS Teams, driving accountability across active workstreams.</li>
+        <li>Monitored team output against defined KPIs and scope documents, ensuring quality and timeline adherence.</li>
+        <li>Coordinated cross-functional collaboration, aligning project goals with broader organisational objectives.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-1">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-period">May 2023 – April 2026</span>
+      </div>
+      <div class="timeline-title">Project Manager &amp; Web Developer</div>
+      <div class="timeline-company">Valon Consulting Group — Texas, USA (Remote)</div>
+      <ul class="timeline-list">
+        <li>Led end-to-end delivery of multiple concurrent digital projects, managing the full lifecycle from requirements gathering through deployment and post-launch support.</li>
+        <li>Directed and mentored a cross-functional team across international time zones, fostering a high-performing collaborative remote environment.</li>
+        <li>Defined and maintained project roadmaps, tracked milestones, and proactively mitigated risks to keep projects on time and on budget.</li>
+        <li>Managed stakeholder expectations through structured reporting and sprint reviews, ensuring alignment at every stage.</li>
+        <li>Drove continuous improvement by introducing agile best practices, optimising resource allocation, and standardising workflows.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-2">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-period">April 2021 – July 2023</span>
+      </div>
+      <div class="timeline-title">Project Lead &amp; Digital Operations Manager</div>
+      <div class="timeline-company">Missions 1</div>
+      <ul class="timeline-list">
+        <li>Simultaneously managed 5+ cross-functional projects from initiation to delivery, reporting outcomes and community impact to senior management.</li>
+        <li>Spearheaded a full website redesign, overseeing 12 new pages from brief to launch — achieving significant improvements in UX and organic search performance.</li>
+        <li>Developed and executed a comprehensive digital and communications roadmap, incorporating email marketing, social media strategy, and analytics-driven decisions.</li>
+        <li>Established documentation, reporting structures, and communication frameworks that improved delivery consistency across all workstreams.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CERTIFICATIONS ── -->
+<section id="certifications">
+  <div class="section-label">Credentials</div>
+  <h2>Training &amp; <em>Certifications</em></h2>
+  <div class="cert-grid">
+
+    <div class="cert-card reveal">
+      <div class="cert-icon">🎓</div>
+      <div class="cert-name">Foundations of Project Management</div>
+      <div class="cert-issuer">Coursera &amp; Google</div>
+    </div>
+
+    <div class="cert-card reveal reveal-delay-1">
+      <div class="cert-icon">🚀</div>
+      <div class="cert-name">Disruptive Marketing Bootcamp</div>
+      <div class="cert-issuer">Cerca Africa — Participant</div>
+    </div>
+
+    <div class="cert-card reveal reveal-delay-2">
+      <div class="cert-icon">📋</div>
+      <div class="cert-name">Letter of Recommendation</div>
+      <div class="cert-issuer">Future Moves Recruitment Agency</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── EDUCATION ── -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <h2>Academic <em>Foundation</em></h2>
+  <div class="education-block reveal">
+    <div class="edu-degree">B.Sc. Biochemistry</div>
+    <div class="edu-school">University of Ilorin, Kwara State</div>
+    <div class="edu-detail">Analytical thinking · Scientific rigour · Problem-solving</div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="section-label" style="justify-content:center;">Get In Touch</div>
+  <h2 style="margin-bottom:1rem;">Let's Build Something <em>Great</em></h2>
+  <p style="color:var(--muted);max-width:42ch;margin:0 auto;font-size:0.95rem;">
+    Open to new opportunities, collaborations, and conversations. Reach out and let's talk.
+  </p>
+  <div class="contact-links reveal">
+    <a href="mailto:josepholusegun3@gmail.com" class="contact-link">
+      <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+      josepholusegun3@gmail.com
+    </a>
+    <a href="https://www.linkedin.com/in/joseph-olusegun" target="_blank" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn Profile
+    </a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span>© 2026 Olusegun Joseph Olugbenga</span>
+  <span>Project Manager · Digital Strategist · Abuja, Nigeria</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav active highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>

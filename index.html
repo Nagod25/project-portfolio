@@ -400,9 +400,43 @@
     /* ── EXPERIENCE ── */
     #experience { background: var(--bg); }
 
+    .experience-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.9fr);
+      gap: 3rem;
+      align-items: start;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .experience-photo-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.18);
+    }
+
+    .experience-photo-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      aspect-ratio: 4 / 5;
+    }
+
+    .experience-photo-caption {
+      padding: 1rem 1.25rem 1.25rem;
+      color: var(--muted);
+      font-family: var(--mono-font);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
     .timeline {
       position: relative;
-      max-width: 900px;
+      max-width: 100%;
     }
 
     .timeline::before {
@@ -862,11 +896,12 @@
 <section id="experience">
   <div class="section-label">Experience</div>
   <h2>Where I've <em>Built</em> Things</h2>
-  <div class="timeline">
+  <div class="experience-grid">
+    <div class="timeline">
 
-    <div class="timeline-item reveal">
-      <div class="timeline-dot current"></div>
-      <div class="timeline-meta">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot current"></div>
+        <div class="timeline-meta">
         <span class="timeline-period">May 2026 – Present</span>
         <span class="timeline-current-badge">Current</span>
       </div>
@@ -912,6 +947,11 @@
       </ul>
     </div>
 
+    </div>
+    <div class="experience-photo-card reveal reveal-delay-1">
+      <img src="images/SMV_8143.jpg" alt="Portrait of Joseph Olusegun" />
+      <div class="experience-photo-caption">Project Manager · Digital Strategist</div>
+    </div>
   </div>
 </section>
 

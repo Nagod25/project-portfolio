@@ -294,6 +294,25 @@
 
     .hero-email a:hover { color: var(--accent); }
 
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .hero-badge {
+      padding: 0.45rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-family: var(--mono-font);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.03);
+    }
+
     /* ── SECTIONS COMMON ── */
     section {
       padding: 6rem 3rem;
@@ -537,11 +556,68 @@
       font-size: 0.75rem;
     }
 
-    /* ── CERTIFICATIONS ── */
-    #certifications {
+    /* ── PROJECTS ── */
+    #projects {
       background: var(--surface);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-height: 100%;
+    }
+
+    .project-card h3 {
+      font-family: var(--heading-font);
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    .project-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: auto;
+    }
+
+    .project-card li {
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-left: 1rem;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .project-card li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* ── CERTIFICATIONS ── */
+    #certifications {
+      background: var(--bg);
     }
 
     .cert-grid {
@@ -796,6 +872,7 @@
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#certifications">Credentials</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -808,13 +885,18 @@
 
   <div class="hero-left">
     <div class="hero-tag">Project Manager · Digital Strategist</div>
-    <h1>Delivering<br/><em>Projects</em><br/>That Matter</h1>
+    <h1>Building <em>clarity</em><br/>around complex<br/>delivery</h1>
     <p class="hero-sub">
-      5+ years leading end-to-end digital and software projects across international, remote, and hybrid environments — on time, within budget, without compromise.
+      I turn ambitious ideas into structured, measurable outcomes across software delivery, website redesigns, and digital operations — with a strong emphasis on stakeholder alignment, execution, and calm leadership.
     </p>
     <div class="hero-cta">
-      <a href="#experience" class="btn btn-primary">View My Work</a>
-      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      <a href="#experience" class="btn btn-primary">View Experience</a>
+      <a href="CV/Olusegun_Joseph_CV.pdf" target="_blank" class="btn btn-outline">Download CV</a>
+    </div>
+    <div class="hero-badges">
+      <span class="hero-badge">Remote-first delivery</span>
+      <span class="hero-badge">Stakeholder alignment</span>
+      <span class="hero-badge">Operational discipline</span>
     </div>
   </div>
 
@@ -830,12 +912,12 @@
           <div class="stat-label">Sectors Served</div>
         </div>
         <div class="stat">
-          <div class="stat-number">5+</div>
-          <div class="stat-label">Concurrent Projects</div>
-        </div>
-        <div class="stat">
           <div class="stat-number">12</div>
           <div class="stat-label">Pages Launched</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">5+</div>
+          <div class="stat-label">Projects Led</div>
         </div>
       </div>
       <div class="hero-email">
@@ -853,13 +935,13 @@
   <div class="about-grid">
     <div class="about-text reveal">
       <p>
-        I'm a results-driven Project Manager with a track record of turning complex digital initiatives into clean, delivered outcomes. I thrive in environments where clarity is needed and stakes are high.
+        I’m a project professional with a track record of guiding digital initiatives from early concept through delivery, with a strong focus on clarity, accountability, and measurable outcomes.
       </p>
       <p>
-        My career spans technology, government, and nonprofit sectors — managing cross-functional teams across international time zones, aligning stakeholder expectations, and keeping delivery on track from kickoff to closure.
+        My background spans technology, nonprofit, and consulting environments, where I’ve led cross-functional teams, coordinated remote delivery, and kept projects moving through complexity without losing sight of quality or timelines.
       </p>
       <p>
-        Whether it's a software rollout, a full website redesign, or a digital communications overhaul, I bring structure, accountability, and momentum to every engagement.
+        Whether the goal is a software rollout, a website redesign, or a broader digital operations programme, I bring structure, calm decision-making, and a practical mindset to every engagement.
       </p>
     </div>
     <div class="reveal reveal-delay-2">
@@ -870,9 +952,8 @@
           <span class="skill-tag">Agile &amp; Scrum</span>
           <span class="skill-tag">Remote Team Leadership</span>
           <span class="skill-tag">Stakeholder Management</span>
-          <span class="skill-tag">Risk Identification &amp; Mitigation</span>
-          <span class="skill-tag">Milestone Tracking</span>
-          <span class="skill-tag">Budget &amp; Resource Allocation</span>
+          <span class="skill-tag">Risk &amp; Delivery Planning</span>
+          <span class="skill-tag">Budget &amp; Resource Coordination</span>
           <span class="skill-tag">Process Improvement</span>
           <span class="skill-tag">Client Communication</span>
           <span class="skill-tag">Technical Documentation</span>
@@ -883,14 +964,12 @@
         <div class="skills-list">
           <span class="skill-tag">ClickUp</span>
           <span class="skill-tag">MS Teams</span>
-          <span class="skill-tag">Postman</span>
-          <span class="skill-tag">MailChimp</span>
-          <span class="skill-tag">Google Analytics</span>
           <span class="skill-tag">Jira</span>
           <span class="skill-tag">Asana</span>
           <span class="skill-tag">Trello</span>
-          <span class="skill-tag">Google</span>
-          <span class="skill-tag">Microsoft</span>
+          <span class="skill-tag">Postman</span>
+          <span class="skill-tag">Mailchimp</span>
+          <span class="skill-tag">Google Analytics</span>
         </div>
       </div>
     </div>
@@ -900,62 +979,93 @@
 <!-- ── EXPERIENCE ── -->
 <section id="experience">
   <div class="section-label">Experience</div>
-  <h2>Where I've <em>Built</em> Things</h2>
+  <h2>Selected <em>Roles</em></h2>
   <div class="experience-grid">
     <div class="timeline">
-
       <div class="timeline-item reveal">
         <div class="timeline-dot current"></div>
         <div class="timeline-meta">
-        <span class="timeline-period">May 2026 – Present</span>
-        <span class="timeline-current-badge">Current</span>
+          <span class="timeline-period">May 2026 – Present</span>
+          <span class="timeline-current-badge">Current</span>
+        </div>
+        <div class="timeline-title">Software Project Manager</div>
+        <div class="timeline-company">eHealth4Everyone</div>
+        <ul class="timeline-list">
+          <li>Oversee software delivery from planning to implementation, maintaining momentum across hybrid team structures.</li>
+          <li>Track progress, manage reporting cadence, and keep stakeholders informed through structured updates and review sessions.</li>
+          <li>Coordinate requirements, delivery priorities, and cross-functional alignment to ensure work stays on scope and on time.</li>
+        </ul>
       </div>
-      <div class="timeline-title">Software Project Manager</div>
-      <div class="timeline-company">eHealth4Everyone</div>
-      <ul class="timeline-list">
-        <li>Managed end-to-end software project delivery, ensuring timely completion of milestones and deliverables within defined scopes across a hybrid environment.</li>
-        <li>Tracked and reported project progress daily and weekly via ClickUp and internal tools, maintaining full stakeholder visibility.</li>
-        <li>Led daily performance reviews and weekly team meetings via MS Teams, driving accountability across active workstreams.</li>
-        <li>Monitored team output against defined KPIs and scope documents, ensuring quality and timeline adherence.</li>
-        <li>Coordinated cross-functional collaboration, aligning project goals with broader organisational objectives.</li>
-      </ul>
+
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-period">May 2023 – April 2026</span>
+        </div>
+        <div class="timeline-title">Project Manager &amp; Web Developer</div>
+        <div class="timeline-company">Valon Consulting Group — Texas, USA (Remote)</div>
+        <ul class="timeline-list">
+          <li>Led multiple concurrent digital projects from discovery and roadmap planning through deployment and support.</li>
+          <li>Directed cross-functional delivery across international time zones while maintaining clear communication and accountability.</li>
+          <li>Introduced stronger workflows, reporting structures, and agile practices to improve consistency and execution quality.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-period">April 2021 – July 2023</span>
+        </div>
+        <div class="timeline-title">Project Lead &amp; Digital Operations Manager</div>
+        <div class="timeline-company">Missions 1</div>
+        <ul class="timeline-list">
+          <li>Managed 5+ cross-functional initiatives while reporting outcomes and community impact to senior leadership.</li>
+          <li>Oversaw a full website redesign, including 12 new pages and a stronger content and communications framework.</li>
+          <li>Built reporting and documentation systems that improved delivery consistency and operational visibility.</li>
+        </ul>
+      </div>
     </div>
 
-    <div class="timeline-item reveal reveal-delay-1">
-      <div class="timeline-dot"></div>
-      <div class="timeline-meta">
-        <span class="timeline-period">May 2023 – April 2026</span>
-      </div>
-      <div class="timeline-title">Project Manager &amp; Web Developer</div>
-      <div class="timeline-company">Valon Consulting Group — Texas, USA (Remote)</div>
-      <ul class="timeline-list">
-        <li>Led end-to-end delivery of multiple concurrent digital projects, managing the full lifecycle from requirements gathering through deployment and post-launch support.</li>
-        <li>Directed and mentored a cross-functional team across international time zones, fostering a high-performing collaborative remote environment.</li>
-        <li>Defined and maintained project roadmaps, tracked milestones, and proactively mitigated risks to keep projects on time and on budget.</li>
-        <li>Managed stakeholder expectations through structured reporting and sprint reviews, ensuring alignment at every stage.</li>
-        <li>Drove continuous improvement by introducing agile best practices, optimising resource allocation, and standardising workflows.</li>
-      </ul>
-    </div>
-
-    <div class="timeline-item reveal reveal-delay-2">
-      <div class="timeline-dot"></div>
-      <div class="timeline-meta">
-        <span class="timeline-period">April 2021 – July 2023</span>
-      </div>
-      <div class="timeline-title">Project Lead &amp; Digital Operations Manager</div>
-      <div class="timeline-company">Missions 1</div>
-      <ul class="timeline-list">
-        <li>Simultaneously managed 5+ cross-functional projects from initiation to delivery, reporting outcomes and community impact to senior management.</li>
-        <li>Spearheaded a full website redesign, overseeing 12 new pages from brief to launch — achieving significant improvements in UX and organic search performance.</li>
-        <li>Developed and executed a comprehensive digital and communications roadmap, incorporating email marketing, social media strategy, and analytics-driven decisions.</li>
-        <li>Established documentation, reporting structures, and communication frameworks that improved delivery consistency across all workstreams.</li>
-      </ul>
-    </div>
-
-    </div>
     <div class="experience-photo-card reveal reveal-delay-1">
       <img src="images/SMV_8143.jpg" alt="Portrait of Joseph Olusegun" />
       <div class="experience-photo-caption">Project Manager · Digital Strategist</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="section-label">Featured Work</div>
+  <h2>Portfolio <em>Highlights</em></h2>
+  <div class="project-grid">
+    <div class="project-card reveal">
+      <h3>Digital Programme Delivery</h3>
+      <p>Coordinated technology and communications workstreams to keep deliverables moving across teams, timelines, and stakeholder expectations.</p>
+      <ul>
+        <li>Managed project tracking and milestone reporting</li>
+        <li>Improved clarity across busy delivery environments</li>
+        <li>Supported consistent execution in remote settings</li>
+      </ul>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1">
+      <h3>Website Redesign &amp; Launch</h3>
+      <p>Led a full website refresh from planning through launch, improving structure, content flow, and the overall user experience.</p>
+      <ul>
+        <li>Oversaw 12 new pages from brief to publication</li>
+        <li>Aligned content, design, and delivery milestones</li>
+        <li>Strengthened digital presence and discoverability</li>
+      </ul>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2">
+      <h3>Operations &amp; Communications Support</h3>
+      <p>Built practical systems that helped teams communicate clearly, execute consistently, and make informed decisions.</p>
+      <ul>
+        <li>Created reporting and documentation structures</li>
+        <li>Improved coordination between internal teams</li>
+        <li>Supported analytics-led communication planning</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -965,7 +1075,6 @@
   <div class="section-label">Credentials</div>
   <h2>Training &amp; <em>Certifications</em></h2>
   <div class="cert-grid">
-
     <div class="cert-card reveal">
       <div class="cert-icon">🎓</div>
       <div class="cert-name">Foundations of Project Management</div>
@@ -983,7 +1092,6 @@
       <div class="cert-name">Letter of Recommendation</div>
       <div class="cert-issuer">Future Moves Recruitment Agency</div>
     </div>
-
   </div>
 </section>
 
@@ -1003,7 +1111,7 @@
   <div class="section-label" style="justify-content:center;">Get In Touch</div>
   <h2 style="margin-bottom:1rem;">Let's Build Something <em>Great</em></h2>
   <p style="color:var(--muted);max-width:42ch;margin:0 auto;font-size:0.95rem;">
-    Open to new opportunities, collaborations, and conversations. Reach out and let's talk.
+    Open to new opportunities, collaborations, and conversations. Reach out and let’s talk.
   </p>
   <div class="contact-links reveal">
     <a href="mailto:josepholusegun3@gmail.com" class="contact-link">
@@ -1013,6 +1121,10 @@
     <a href="https://www.linkedin.com/in/joseph-olusegun" target="_blank" class="contact-link">
       <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
       LinkedIn Profile
+    </a>
+    <a href="CV/Olusegun_Joseph_CV.pdf" target="_blank" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M5 20h14"/></svg>
+      Download CV
     </a>
   </div>
 </section>
